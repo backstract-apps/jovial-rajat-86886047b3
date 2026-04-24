@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jovial-rajat-86886047b3-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-8216ae-coll-4f0c22db7b8f4d038fbff7d810f2bee3/ # e.g. /infallible-naveen-... jovial-rajat-86886047b3/
+  scaleTargetRef:
+    name: jovial-rajat-86886047b3-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jovial-rajat-86886047b3-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
